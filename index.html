@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HwPhincloud</title>
+<meta name="claude:search" content="Trang ôn tập môn Địa lí bản xem thử. Người học làm câu trắc nghiệm và câu đúng sai, đáp án đúng hiện xanh, đáp án sai hiện đỏ, có hiệu ứng và âm thanh. Giao diện sáng, gọn, dùng được trên điện thoại và máy tính, giống một ứng dụng flashcard hoặc quiz.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F5F9;--card:#FFFFFF;--tx:#111827;--mu:#5B6472;--bd:#D5DBE5;--ac:#2563EB;--acs:#DBEAFE;--act:#1D4ED8;--okb:#DCFCE7;--okc:#15803D;--okt:#14532D;--bab:#FEE2E2;--bac:#B91C1C;--bat:#7F1D1D;--tr:#DCE1EA;--fl:#FFEDD5;--flt:#9A3412;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F172A;--card:#1E293B;--tx:#F1F5F9;--mu:#A8B5C8;--bd:#334155;--ac:#60A5FA;--acs:#1E3A5F;--act:#BFDBFE;--okb:#14532D;--okc:#4ADE80;--okt:#DCFCE7;--bab:#7F1D1D;--bac:#F87171;--bat:#FEE2E2;--tr:#273449;--fl:#4A2A12;--flt:#FDBA74}}
+:root[data-theme="dark"]{--bg:#0F172A;--card:#1E293B;--tx:#F1F5F9;--mu:#A8B5C8;--bd:#334155;--ac:#60A5FA;--acs:#1E3A5F;--act:#BFDBFE;--okb:#14532D;--okc:#4ADE80;--okt:#DCFCE7;--bab:#7F1D1D;--bac:#F87171;--bat:#FEE2E2;--tr:#273449;--fl:#4A2A12;--flt:#FDBA74}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Be Vietnam Pro',system-ui,sans-serif;line-height:1.5}
+button{font-family:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+main{max-width:560px;margin:0 auto;padding:20px 18px 40px;display:flex;flex-direction:column;gap:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{margin:0;font-size:22px}
+.sub{font-size:13px;color:var(--mu)}
+.chips{display:flex;gap:8px;align-items:center}
+.chip{display:flex;align-items:center;gap:6px;border-radius:20px;padding:8px 12px;font-size:14px;font-weight:700;background:var(--fl);color:var(--flt);transition:transform .2s}
+.chip.bump{animation:pop .4s}
+.snd{width:44px;height:44px;border-radius:22px;border:1px solid var(--bd);background:var(--card);display:flex;align-items:center;justify-content:center}
+.tabs{display:flex;gap:8px;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:6px}
+.tabs button{flex:1;min-height:44px;border:0;border-radius:12px;background:transparent;font-size:15px;font-weight:600;color:var(--mu)}
+.tabs button[aria-selected="true"]{background:var(--acs);color:var(--act);font-weight:700}
+.bar{display:flex;align-items:center;gap:12px}
+.track{flex:1;height:8px;border-radius:8px;background:var(--tr);overflow:hidden}
+.fill{height:8px;border-radius:8px;background:var(--ac);width:0;transition:width .5s cubic-bezier(.3,.7,.2,1)}
+.cnt{font-size:14px;font-weight:600;color:var(--mu);min-width:44px;text-align:right}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:24px;padding:24px 20px;box-shadow:0 10px 28px rgba(17,24,39,.08);display:flex;flex-direction:column;gap:16px}
+.card h2{margin:0;font-size:21px;line-height:1.4}
+.lab{font-size:13px;font-weight:700;color:var(--act);background:var(--acs);border-radius:20px;padding:4px 12px;align-self:flex-start}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{min-height:52px;border-radius:14px;border:1.5px solid var(--bd);background:var(--card);padding:10px 16px;display:flex;align-items:center;gap:12px;text-align:left;font-size:16px;font-weight:600;transition:transform .15s,border-color .15s}
+.opt:not(:disabled):hover{border-color:var(--ac);transform:translateY(-1px)}
+.opt b{color:var(--mu);min-width:18px}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--okb);border-color:var(--okc);color:var(--okt)}
+.opt.ok b{color:var(--okt)}
+.opt.bad{background:var(--bab);border-color:var(--bac);color:var(--bat)}
+.opt.bad b{color:var(--bat)}
+.opt.pop{animation:pop .45s}
+.opt.shake{animation:shake .45s}
+.fb{min-height:24px;font-size:15px;font-weight:600;margin:0}
+.fb.ok{color:var(--okc)}.fb.bad{color:var(--bac)}
+.go{min-height:52px;border-radius:14px;border:0;background:var(--ac);color:#fff;font-size:16px;font-weight:700;padding:0 20px}
+:root[data-theme="dark"] .go,:root:not([data-theme="light"]) .go{color:#0F172A}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .go{color:#fff}}
+.tfi{margin:0;font-size:16px;line-height:1.55}.tw{overflow-x:auto}.tw table{border-collapse:collapse;font-size:14px;width:100%}.tw th,.tw td{border:1px solid var(--bd);padding:8px 10px;text-align:left}.tw th{background:var(--acs);color:var(--act)}
+.go.ghost{background:transparent;border:1.5px solid var(--bd);color:var(--tx)}
+.row{display:flex;flex-direction:column;gap:10px;padding:14px 0;border-top:1px solid var(--bd)}
+.row:first-of-type{border-top:0}
+.row p{margin:0;font-size:16px}
+.tf{display:flex;gap:10px}
+.tf .opt{flex:1;justify-content:center}
+.big{font-size:64px;font-weight:700;margin:0;text-align:center;color:var(--ac)}
+.msg{text-align:center;margin:0;font-size:17px;font-weight:600}
+.wr{margin:0;padding-left:20px;color:var(--mu);font-size:15px;display:flex;flex-direction:column;gap:6px}
+.dot{position:fixed;width:10px;height:10px;border-radius:3px;pointer-events:none;z-index:50;animation:fly .9s ease-out forwards}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+@media (prefers-reduced-motion:reduce){.opt.pop,.opt.shake,.chip.bump{animation:none}.fill{transition:none}.dot{display:none}.opt:not(:disabled):hover{transform:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+<div><h1>HwPhincloud</h1><div class="sub">Đề cương Địa lí 11, cuối kì I</div></div>
+<div class="chips">
+<span class="chip" id="streak"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg><span id="sv">0</span></span>
+<button class="snd" id="snd" aria-label="Tắt âm thanh" aria-pressed="true"><svg id="sic" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4zM16 9a4 4 0 0 1 0 6"/></svg></button>
+</div>
+</div>
+<div class="tabs" role="tablist"><button role="tab" id="t1" aria-selected="true">Trắc nghiệm</button><button role="tab" id="t2" aria-selected="false">Đúng sai</button></div>
+<div class="bar"><div class="track"><div class="fill" id="fill"></div></div><span class="cnt" id="cnt"></span></div>
+<section id="stage" aria-live="polite"></section>
+</main>
+<script>
+var RAW=[
+["Hình thức sản xuất nông nghiệp phổ biến ở Tây Nam Á là:","Nuôi trồng thủy sản","Trồng lúa nước","Trồng cây công nghiệp","Chăn nuôi du mục",3],
+["Địa điểm đã từng là cái nôi của nền văn minh Cổ đại của loài người là","vịnh Pec-xích.","sơn nguyên Iran.","bán đảo A-ráp.","đồng bằng Lưỡng Hà.",3],
+["Nguyên tắc hoạt động cơ bản của ASEAN là:","Liên minh quân sự","Ưu tiên lợi ích của nước lớn","Can thiệp vào công việc nội bộ của nhau","Tôn trọng độc lập, chủ quyền và không can thiệp công việc nội bộ",3],
+["Tôn giáo nào sau đây được coi là quốc giáo ở nhiều nước Tây Nam Á?","Do Thái giáo.","Phật giáo.","Thiên chúa giáo.","Hồi giáo.",3],
+["Do nằm trong khu vực hoạt động nhiều của áp thấp nhiệt đới nên ở Đông Nam Á thường xảy ra:","sóng thần.","bão.","núi lửa.","động đất.",1],
+["Đặc điểm tự nhiên nào sau đây KHÔNG phải là điều kiện thuận lợi để phát triển nông nghiệp ở Đông Nam Á?","sông ngòi dày đặc.","khí hậu nóng ẩm.","địa hình nhiều núi.","đất trồng đa dạng.",2],
+["Đảo nào sau đây có diện tích lớn nhất trong khu vực Đông Nam Á?","Lu-xôn.","Ca-li-man-tan.","Xu-ma-tra.","Gia-va.",1],
+["Cơ sở thuận lợi để cho các quốc gia Đông Nam Á có thể hợp tác cùng phát triển là","phong tục, tập quán và sinh hoạt văn hóa của người dân các nước rất gần nhau.","dân cư tập trung ở châu thổ các con sông lớn, vùng ven biển và vùng đất đỏ badan.","Đông Nam Á là nơi giao thoa của các nền văn hóa lớn.","các nước Đông Nam Á có sự tương đồng về nhiều giá trị văn hóa và tôn giáo.",0],
+["Quốc gia nào sau đây có sản lượng khai thác dầu mỏ lớn nhất ở Tây Nam Á?","Cô-oét.","Các Tiểu vương quốc A-rập Thống nhất.","A-rập Xê-út.","I-rắc.",2],
+["Quốc gia Tây Nam Á có nền kinh tế đa dạng, ít phụ thuộc dầu mỏ là:","Kuwait","Qatar","Israel","Oman",2],
+["Quốc gia nào sau đây là nước xuất khẩu dầu mỏ hàng đầu Tây Nam Á?","Thổ Nhĩ Kỳ","Jordan","Ả Rập Xê Út","Israel",2],
+["Quốc gia nào sau đây là một trong những nước xuất khẩu gạo hàng đầu thế giới?","Singapore","Brunei","Malaysia","Thái Lan",3],
+["Cảnh quan điển hình ở Tây Nam Á là","hoang mạc và bán hoang mạc.","rừng thưa rụng lá và rừng rậm.","đồng cỏ và các xavan cây bụi.","cây bụi lá cứng và thảo nguyên.",0],
+["Ngành công nghiệp nào sau đây gắn liền với thế mạnh tài nguyên dầu khí của Đông Nam Á?","Công nghiệp dệt may","Công nghiệp giấy","Công nghiệp sản xuất đồ gỗ","Công nghiệp lọc – hóa dầu",3],
+["Ngành công nghiệp quan trọng nhất gắn liền với tài nguyên dầu mỏ ở Tây Nam Á là:","Công nghiệp chế biến gỗ","Công nghiệp dệt","Công nghiệp lọc – hóa dầu","Công nghiệp luyện kim",2],
+["Hầu hết lãnh thổ của khu vực Đông Nam Á nằm trong vùng","nội chí tuyến.","khu vực xích đạo.","ngoại chí tuyến.","bán cầu Bắc.",0],
+["Phát biểu nào sau đây KHÔNG đúng với tự nhiên khu vực Đông Nam Á?","Khí hậu ôn hoà.","Sinh vật biển đa dạng.","Thực vật phong phú.","Khoáng sản giàu có.",0],
+["Khí hậu Tây Nam Á chủ yếu mang tính chất","lạnh khô.","nóng khô.","nóng ẩm.","lạnh ẩm.",1],
+["Mục tiêu chủ yếu của ASEAN là:","Phát triển quân sự trong khu vực","Thành lập một nhà nước chung","Thúc đẩy hợp tác kinh tế, chính trị, văn hóa và giữ gìn hòa bình","Mở rộng lãnh thổ các quốc gia",2],
+["Khu vực nào sau đây của Tây Nam Á có điều kiện thuận lợi để phát triển nông nghiệp?","Đồng bằng Lưỡng Hà.","Khu vực phía bắc.","Phía tây và nam bán đảo A-rạp","Đồng bằng ven biển phía tây.",2],
+["Đặc điểm nào sau đây KHÔNG đúng với tự nhiên của Đông Nam Á hải đảo?","Đồng bằng rộng lớn, đất cát pha là chủ yếu.","Nhiều đồi núi, có núi lửa hoạt động.","Khí hậu nóng ẩm và có gió mùa hoạt động.","Dầu mỏ và khí đốt có trữ lượng lớn.",0],
+["Điểm tương đồng của tất cả các nước Đông Nam Á về mặt vị trí địa lí là","thường chịu ảnh hưởng của thiên tai.","nằm chủ yếu trong vùng nội chí tuyến.","tiếp giáp biển.","có tính chất bán đảo.",1],
+["Một trong những lợi thế của hầu hết các nước Đông Nam Á là","phát triển chăn nuôi.","phát triển lâm nghiệp.","phát triển kinh tế biển.","phát triển thủy điện.",2],
+["Đặc điểm nổi bật nhất của kinh tế Tây Nam Á là:","Phát triển mạnh công nghiệp chế tạo","Dịch vụ chiếm tỉ trọng cao ở tất cả các nước","Nông nghiệp lúa nước phát triển","Khai thác và xuất khẩu dầu mỏ là ngành chủ đạo",3],
+["Khu vực Tây Nam Á KHÔNG có đặc điểm tự nhiên nào sau đây?","Tài nguyên dầu mỏ, khí tự nhiên giàu có.","Có kênh đào Pa-na-ma thuận lợi cho giao lưu kinh tế.","Cảnh quan chủ yếu hoang mạc và bán hoang mạc.","Có vị trí địa lí – chính trị quan trọng.",1],
+["Tây Nam Á là khu vực có","quy mô dân số già rất lớn.","tỉ lệ dân thành thị cao.","mật độ dân số rất cao.","rất ít lao động nước ngoài.",1],
+["Xu hướng phát triển ngành dịch vụ ở Đông Nam Á hiện nay là:","Ngày càng đa dạng và hiện đại","Giảm vai trò của dịch vụ","Chỉ tập trung vào du lịch","Phát triển chậm",0],
+["Đặc điểm nổi bật của nền kinh tế các nước Đông Nam Á là:","Đang phát triển, năng động và hội nhập quốc tế mạnh mẽ","Phụ thuộc hoàn toàn vào nông nghiệp","Phát triển đồng đều giữa các quốc gia","Chủ yếu là kinh tế tự cung tự cấp",0],
+["Các dãy núi của Tây Nam Á chủ yếu phân bố ở phía:","bắc và tây bắc, đông nam.","tây bắc, tây nam và đông.","đông bắc, tây bắc và nam.","bắc và đông bắc, tây nam.",3],
+["Dầu khí của Tây Nam Á phân bố chủ yếu ở:","tại các hoang mạc.","vùng vịnh Péc-xích.","ven Địa Trung Hải.","hai bên bờ Biển Đỏ.",1],
+["Nhân tố thuận lợi giúp Tây Nam Á phát triển thương mại quốc tế là:","Vị trí địa lí nằm trên các tuyến giao thông quốc tế quan trọng","Tài nguyên rừng phong phú","Khí hậu ôn hòa","Dân số đông",0],
+["Hoạt động dịch vụ nào có vai trò quan trọng trong việc thúc đẩy giao lưu kinh tế của Đông Nam Á với thế giới?","Giáo dục","Giao thông vận tải và thương mại","Thể thao","Y tế",1],
+["Biểu tượng của ASEAN là:","Con chim bồ câu","Ngôi sao năm cánh","Bó lúa vàng trên nền tròn","Bản đồ Đông Nam Á",2],
+["Ngành dịch vụ quan trọng gắn liền với xuất khẩu dầu mỏ của Tây Nam Á là:","Giáo dục","Du lịch","Y tế","Thương mại và vận tải dầu mỏ",3],
+["Phát biểu nào sau đây KHÔNG đúng với đặc điểm tự nhiên của Đông Nam Á hải đảo?","Ít đồng bằng, nhiều đồi núi.","Đồng bằng có đất đai màu mỡ.","Tập trung nhiều đảo, quần đảo.","Khí hậu có một mùa đông lạnh.",3],
+["Nước nào sau đây có trữ lượng dầu mỏ lớn nhất ở Tây Nam Á?","Các Tiểu vương quốc A-rập Thống nhất.","A-rập Xê-út.","Cô-oét.","I-rắc.",1],
+["Đông Nam Á hải đảo chủ yếu nằm trong các đới khí hậu nào sau đây?","Cận xích đạo, ôn đới và xích đạo.","Nhiệt đới, cận xích đạo và xích đạo.","Cận nhiệt đới, cận xích đạo và ôn đới.","Nhiệt đới, cận xích đạo và ôn đới.",1],
+["Phần lớn dân cư trong khu vực Tây Nam Á theo","Thiên chúa giáo.","Hồi giáo.","Do thái giáo.","Phật giáo.",1],
+["Tự nhiên Đông Nam Á lục địa khác với Đông Nam Á hải đảo ở đặc điểm có","các đồng bằng.","đảo, quần đảo.","mùa đông lạnh.","mùa hạ mưa.",2],
+["Loại hình giao thông phát triển nhất khu vực Tây Nam Á là","đường ô tô.","đường sắt.","đường thủy.","đường hàng không.",3],
+["Vấn đề cần quan tâm hàng đầu trong phát triển trồng trọt ở Tây Nam Á là","tạo giống mới năng suất cao.","giải quyết vấn đề nước tưới.","tìm thị trường tiêu thụ ổn định.","cải tạo đất trồng tăng độ phì.",1],
+["Biểu hiện chứng tỏ cơ cấu nền kinh tế các nước Đông Nam Á đang chuyển dịch theo hướng công nghiệp hóa, hiện đại hóa là","kinh tế nông nghiệp ngày càng thu hẹp.","dịch vụ đóng góp cho GDP là chủ yếu.","kinh tế nông nghiệp chuyển sang kinh tế công nghiệp.","kinh tế công nghiệp chuyển sang nền kinh tế tri thức.",2],
+["Với qui mô dân số lớn, khu vực Đông Nam Á có","sự đa dạng về truyền thống, văn hóa.","Tỉ lệ dân thành thị cao.","thị trường tiêu thụ hàng hóa rộng lớn.","cơ cấu dân số đa dạng.",2],
+["Xu hướng chuyển dịch cơ cấu kinh tế ở Đông Nam Á hiện nay là:","Chỉ phát triển nông nghiệp","Giảm công nghiệp và dịch vụ","Tăng tỉ trọng nông nghiệp","Giảm nông nghiệp, tăng công nghiệp và dịch vụ",3],
+["Nền văn minh Lưỡng Hà thời Cổ đại được hình thành và phát triển ở lưu vực các con sông nào sau đây?","Ô-phrát và Công-gô.","Ô-phrát và Mê Công.","Ti-grơ và A-ma-đôn.","Ti-grơ và Ơ-phrát.",3],
+["Quốc gia nào sau đây có trữ lượng dầu mỏ rất lớn ở Tây Nam Á?","Iran","Israel","Afghanistan","Cyprus",0],
+["Khu vực Đông Nam Á nằm ở","giáp lục địa Ô-xtrây-li-a.","phía bắc nước Nhật Bản.","phía đông nam châu Á.","giáp với Đại Tây Dương.",2],
+["Phát biểu nào sau đây KHÔNG đúng về Đông Nam Á?","Nằm ở sâu trong lục địa châu Á rộng lớn.","Là nơi giao thoa giữa các nền văn hóa lớn.","Vị trí cầu nối lục địa Á - Âu và Ô-xtrây-li-a.","Là nơi các cường quốc muốn gây ảnh hưởng.",0],
+["Ngành công nghiệp nào sau đây đang được một số nước Tây Nam Á chú trọng phát triển để giảm phụ thuộc dầu mỏ?","Công nghiệp khai thác than","Công nghiệp luyện kim","Công nghiệp giấy","Công nghiệp chế biến và dịch vụ",3],
+["Quốc gia Đông Nam Á có nền kinh tế phát triển nhất khu vực là:","Singapore","Việt Nam","Indonesia","Thái Lan",0],
+["Khu vực Đông Nam Á tiếp giáp hai đại dương là","Ấn Độ Dương và Đại Tây Dương.","Thái Bình Dương và Ấn Độ Dương.","Thái Bình Dương và Bắc Băng Dương.","Đại Tây Dương và Bắc Băng Dương.",1],
+["Khu vực Tây Nam Á KHÔNG có đặc điểm nào sau đây?","Sự can thiệp tranh giành ảnh hưởng của các nước lớn.","Vị trí địa lý mang tính chiến lược.","Nguồn tài nguyên dầu mỏ giàu có.","Điều kiện tự nhiên thuận lợi cho sản xuất nông nghiệp.",3],
+["Đông Nam Á có diện tích rừng nhiệt đới ẩm lớn chủ yếu do","hầu hết các nước đều giáp biển.","có nhiệt lượng dồi dào, độ ẩm lớn.","nhiệt độ trung bình cao quanh năm.","nằm trong vành đai sinh khoáng.",1],
+["Các nước ở Đông Nam Á trồng nhiều cà phê là","Việt Nam, Ma-lai-xi-a, In-đô-nê-xi-a, Thái Lan.","Việt Nam, Ma-lai-xi-a, In-đô-nê-xi-a, Lào.","Việt Nam, Ma-lai-xi-a, In-đô-nê-xi-a, Mi-an-ma.","Việt Nam, Ma-lai-xi-a, In-đô-nê-xi-a, Cam-pu-chia.",0],
+["Cộng đồng ASEAN chính thức được thành lập vào năm nào?","2005","2015","2020","2010",1],
+["Trở ngại về dân cư đối với phát triển kinh tế - xã hội ở nhiều nước Đông Nam Á là","dân số không đông, gia tăng chậm.","dân số không đông, gia tăng nhanh.","dân số đông, tỉ lệ gia tăng còn cao.","dân số đông, gia tăng rất chậm.",2],
+["Nguồn tài nguyên khoáng sản quan trọng ở vùng thềm lục địa nhiều nước Đông Nam Á là","quặng sắt.","dầu khí.","than đá.","bôxit.",1],
+["Đông Nam Á lục địa có nhiều đồng bằng phù sa màu mỡ là do","dung nham núi lửa từ nơi cao xuống.","trầm tích biển tạo bồi lấp các đứt gãy.","các sông lớn bồi đắp nhiều phù sa.","xâm thực vùng núi, bồi đắp vùng trũng.",2],
+["Tây Nam Á là khu vực có trữ lượng lớn nhất thế giới về:","Vàng","Than đá","Sắt","Dầu mỏ",3],
+["Phát biểu nào sau đây KHÔNG đúng về Tây Nam Á?","Là nơi ra đời của nền văn minh Lưỡng Hà.","Người theo đạo Hồi chiếm phần lớn dân số.","Là nơi thống nhất các giáo phái và ổn định.","Dân cư thưa thớt nhưng phân bố không đều.",2],
+["Ngành công nghiệp then chốt của khu vực Tây Nam Á là","dệt, may.","sản xuất điện.","khai thác và chế biến dầu khí.","thực phẩm.",2],
+["Hạn chế lớn nhất đối với phát triển kinh tế Tây Nam Á hiện nay là:","Thiếu vốn","Thiếu tài nguyên","Trình độ lao động thấp","Xung đột, chiến tranh và bất ổn chính trị",3],
+["Vị trí địa lí Tây Nam Á án ngữ đường biển quốc tế từ","Ấn Độ Dương sang Nam Đại Dương.","Thái Bình Dương sang Đại Tây Dương.","Đại Tây Dương sang Ấn Độ Dương.","Nam Đại Dương sang Thái Bình Dương.",2],
+["Đặc điểm nổi bật về tự nhiên khu vực Tây Nam Á là","khí hậu thuận lợi cho sản xuất nông nghiệp, nhất là trồng trọt.","phần lớn khu vực có khí hậu ôn đới lục địa, nhiều thảo nguyên.","khí hậu nhiệt đới, đất đai màu mỡ và nguồn nước dồi dào.","có khí hậu khô nóng, nhiều núi, cao nguyên và hoang mạc.",3],
+["Nhiều nước Tây Nam Á phải nhập khẩu lương thực vì:","Không có lao động nông nghiệp","Điều kiện tự nhiên không thuận lợi cho trồng trọt","Thiếu thị trường tiêu thụ","Dân số quá đông",1],
+["Quốc gia Đông Nam Á được xem là trung tâm tài chính – thương mại quốc tế là:","Singapore","Indonesia","Thái Lan","Malaysia",0],
+["Tây Nam Á giáp châu Phi qua:","Biển Đỏ và Địa Trung Hải.","Kênh đào Xuy-ê và Biển Đỏ.","Biển Đen và kênh đào Xuy-ê.","Địa Trung Hải và Biển Đen.",1],
+["Kênh Xuy-ê nối liền","Biển Đỏ với Địa Trung Hải.","Địa Trung Hải với Thái Bình Dương.","Biển Đen với Ấn Độ Dương.","Địa Trung Hải với biển Đông.",0],
+["Tự nhiên Đông Nam Á hải đảo khác với Đông Nam Á lục địa ở đặc điểm có","đảo, quần đảo.","khí hậu xích đạo.","các đồng bằng.","các dãy núi.",1],
+["Sản phẩm nông nghiệp truyền thống nổi bật của Tây Nam Á là:","Lúa gạo","Chà là","Cao su","Cà phê",1],
+["Hoạt động kinh tế nào sau đây gắn liền với các tuyến đường biển quan trọng của Tây Nam Á?","Chăn nuôi","Khai thác rừng","Vận tải biển và thương mại quốc tế","Nông nghiệp",2],
+["Loại khoáng sản có trữ lượng lớn và mang về nguồn thu cao ở Tây Nam Á là","quặng sắt và crôm.","atimoan và đồng.","apatit và than đá.","dầu mỏ và khí đốt.",3],
+["Đông Nam Á nằm ở vị trí cầu nối giữa các lục địa nào sau đây?","Á - Âu và Bắc Mĩ.","Á - Âu và Ô-xtrây-li-a.","Á - Âu và Phi.","Á - Âu và Nam Mĩ.",1],
+["Trụ sở chính của ASEAN đặt tại quốc gia nào?","Thái Lan","Malaysia","Indonesia","Singapore",2],
+["Nhân tố quan trọng thúc đẩy kinh tế Đông Nam Á phát triển là:","Ít giao lưu với thế giới","Dân số đông, lao động trẻ và thị trường rộng","Khí hậu khắc nghiệt","Tài nguyên nghèo nàn",1],
+["Việt Nam gia nhập ASEAN vào năm nào?","1997","1995","1993","1999",1],
+["Tây Nam Á là nơi ra đời của","Phật giáo, Ấn Độ giáo, Do Thái.","Phật giáo, Cơ đốc giáo, Do Thái.","Hồi giáo, Ki tô giáo, Do Thái.","Hồi giáo, Ấn Độ giáo, Do Thái.",2],
+["Năm quốc gia sáng lập ASEAN gồm:","Brunei, Indonesia, Malaysia, Singapore, Thái Lan","Indonesia, Malaysia, Philippines, Singapore, Thái Lan","Indonesia, Mianma, Philippines, Singapore, Thái Lan","Việt Nam, Lào, Campuchia, Thái Lan, Myanmar",1],
+["Dân cư Tây Nam Á","có mật độ khá thấp.","tỉ lệ dân thành thị thấp.","quy mô dân số đồng đều.","phân bố đồng đều.",0],
+["Tây Nam Á có vị trí địa lí ở","tây nam châu Á.","liền kề đất liền châu Phi.","giáp Thái Bình Dương.","giáp Đông Á và Tây Á.",0],
+["Ngành kinh tế đóng góp chủ yếu trong nền kinh tế khu vực Tây Nam Á là","trồng trọt.","chăn nuôi.","dầu khí.","thủy sản.",2],
+["Quốc gia Đông Nam Á nào có dịch vụ du lịch biển đảo phát triển mạnh?","Indonesia","Myanmar","Lào","Thái Lan",0],
+["Về tự nhiên, Đông Nam Á gồm hai bộ phận là","lục địa và hải đảo.","lục địa và biển.","đảo và quần đảo.","biển và các đảo.",0],
+["Xu hướng phát triển kinh tế của nhiều nước Tây Nam Á hiện nay là:","Giảm xuất khẩu dầu mỏ","Tăng cường nông nghiệp","Đa dạng hóa nền kinh tế, phát triển dịch vụ và công nghiệp hiện đại","Quay lại kinh tế tự cung tự cấp",2],
+["Ngành nông nghiệp nào phát triển ở các ốc đảo Tây Nam Á?","Trồng lúa","Trồng chè","Trồng chà là, cây ăn quả","Trồng ngô",2],
+["Tài nguyên nào sau đây ngoài dầu mỏ cũng có vai trò quan trọng đối với kinh tế Tây Nam Á?","Sắt","Đồng","Khí đốt tự nhiên","Than đá",2],
+["Địa hình chủ yếu trên bán đảo A-rập là","đầm lầy.","đồng bằng.","sơn nguyên.","núi cao.",2],
+["Khó khăn lớn nhất của nông nghiệp Tây Nam Á là:","Đất đai bạc màu","Khí hậu khô hạn, thiếu nước","Thiên tai bão lũ","Thiếu lao động",1],
+["Ngành kinh tế giữ vai trò quan trọng trong nhiều nước Đông Nam Á là:","Công nghiệp khai khoáng","Nông nghiệp nhiệt đới","Công nghiệp nặng","Công nghiệp hàng không",1],
+["Cây công nghiệp nhiệt đới được trồng phổ biến ở Đông Nam Á là:","Bông","Lúa mì","Cao su","Củ cải đường",2],
+["Phát biểu nào sau đây KHÔNG đúng với tự nhiên Đông Nam Á lục địa?","Có các đồng bằng do sông lớn bồi đắp.","Địa hình bị chia cắt mạnh bởi các dãy núi.","Có đảo và quần đảo nhiều nhất thế giới.","Có nhiều địa điểm núi ăn lan ra sát biển.",2],
+["Phát biểu nào sau đây KHÔNG đúng với tự nhiên Đông Nam Á hải đảo?","Đồng bằng với đất tro dung nham núi lửa.","Nhiều đồi, núi và núi lửa; ít đồng bằng.","Nhiều dãy núi hướng tây bắc - đông nam.","Có khí hậu cận xích đạo và xích đạo.",2],
+["Ảnh hưởng của khí hậu làm cho sông ngòi của khu vực Đông Nam Á lục địa có những đặc điểm nào sau đây?","Mạng lưới thưa thớt, sông nhiều nước quanh năm.","Mạng lưới thưa thớt, ít sông lớn, chế độ nước theo mùa.","Mạng lưới dày đặc, nhiều sông lớn, chế độ nước theo mùa.","Mạng lưới dày đặc, nhiều sông lớn, chế độ nước không thay đổi.",2],
+["Nguồn thu nhập chủ yếu của nhiều quốc gia Tây Nam Á là từ:","Xuất khẩu dầu mỏ và khí đốt","Du lịch","Nông nghiệp","Công nghiệp nhẹ",0],
+["Cây công nghiệp lâu năm nhiệt đới được phát triển mạnh ở nhiều nước Đông Nam Á do nguyên nhân chủ yếu nào sau đây?","Đất phù sa diện tích rộng, màu mỡ; khí hậu nhiệt đới và cận xích đạo.","Đất đai có nhiều loại, diện tích rộng; khí hậu nhiệt đới và cận xích đạo.","Đất feralit rộng, nhiều loại màu mỡ; khí hậu nhiệt đới và cận xích đạo.","Đất đai đa dạng, nhiều loại tốt; khí hậu nhiệt đới gió mùa có mùa đông.",2],
+["Quốc gia nào sau đây KHÔNG thuộc khu vực Tây Nam Á?","Ả-rập Xê út.","Xi-ri.","I-ran.","Ca-đắc-xtan.",3],
+["Địa hình của khu vực Tây Nam Á chủ yếu là","núi, sơn nguyên và đồng bằng.","đồi thấp, sơn nguyên, đầm lầy.","sơn nguyên, đầm lầy, đồng bằng.","cao nguyên, đồi thấp, đồng bằng.",0],
+["Trung tâm công nghiệp lớn của Việt Nam thuộc Đông Nam Á là:","Vinh","Huế","Đà Nẵng","TP. Hồ Chí Minh",3],
+["Yếu tố tinh thần có ảnh hưởng bao trùm đến toàn bộ đời sống kinh tế, chính trị và xã hội của khu vực Tây Nam Á là","Tôn giáo.","Bóng đá.","Văn học.","Nghệ thuật.",0],
+["Ngành dịch vụ phát triển mạnh ở một số nước Đông Nam Á là:","Du lịch","Dịch vụ săn bắn","Dịch vụ quân sự","Dịch vụ vũ trụ",0],
+["Cây ăn quả nhiệt đới được phát triển ở nhiều nơi của Đông Nam Á do nguyên nhân chủ yếu nào sau đây?","Đất phù sa diện tích rộng, màu mỡ; khí hậu nhiệt đới và cận xích đạo.","Đất đai đa dạng, nhiều loại màu mỡ; khí hậu cận xích đạo và nhiệt đới.","Đất đai có nhiều loại, diện tích rộng; khí hậu cận nhiệt đới và ôn đới.","Đất feralit rộng, nhiều loại màu mỡ; khí hậu nhiệt đới và cận xích đạo.",1],
+["Hướng phát triển của công nghiệp Đông Nam Á KHÔNG phải là","tăng cường liên doanh, liên kết với nước ngoài.","hiện đại hóa thiết bị, chuyển giao công nghệ.","tập trung sản xuất phục vụ nhu cầu trong nước.","tăng cường đào tạo kĩ thuật cho người lao động.",2],
+["Đông Nam Á có","nhập cư ít, cơ cấu dân số già.","số dân đông, mật độ dân số cao.","mật độ dân số cao, nhập cư đông.","xuất cư nhiều, tuổi thọ rất thấp.",1],
+["Do vị trí kề sát vành đai lửa Thái Bình Dương, nên ở Đông Nam Á thường xảy ra","bão.","lũ lụt.","hạn hán.","động đất.",3],
+["Khu vực Tây Nam Á KHÔNG tiếp giáp với châu lục nào sau đây?","Châu Âu.","Châu Phi.","Châu Á.","Châu Úc.",3],
+["Quốc gia nào sau đây nổi bật về công nghiệp điện tử ở Đông Nam Á?","Singapore","Campuchia","Myanmar","Lào",0],
+["Đông Nam Á có nền văn hóa phong phú đa dạng do nguyên nhân chủ yếu nào sau đây?","Có dân số đông, nhiều quốc gia.","Là nơi giao thoa của nhiều nền văn hóa lớn.","Tiếp giáp giữa các đại dương lớn.","Cầu nối giữa lục địa Á - Âu và Ô-xtrây-li-a.",1],
+["Ngành công nghiệp nào sau đây phát triển mạnh ở nhiều nước Đông Nam Á?","Công nghiệp luyện kim đen","Công nghiệp chế biến lương thực – thực phẩm","Công nghiệp quốc phòng","Công nghiệp đóng tàu vũ trụ",1],
+["Hoạt động kinh tế nào sau đây phát triển mạnh ở các nước ven biển Đông Nam Á?","Chăn nuôi gia súc","Đánh bắt và nuôi trồng thủy sản","Khai thác khoáng sản","Trồng lúa mì",1],
+["Điểm giống nhau về tự nhiên của Đông Nam Á lục địa và Đông Nam Á hải đảo là đều có","các sông lớn hướng bắc nam.","các dãy núi và thung lũng rộng.","nhiều đồng bằng phù sa lớn.","khí hậu nhiệt đới gió mùa.",3],
+["ASEAN được thành lập vào năm nào?","1975","1967","1957","1965",1],
+["Ngành công nghiệp phát triển mạnh ở nhiều nước Đông Nam Á hiện nay là:","Công nghiệp chế biến","Công nghiệp sản xuất máy bay","Công nghiệp hạt nhân","Công nghiệp luyện kim",0],
+["Quốc gia Tây Nam Á nổi bật về dịch vụ tài chính, hàng không và du lịch là:","Yemen","Syria","Iraq","Các Tiểu vương quốc Ả Rập Thống nhất (UAE)",3]];
+var MCQ=RAW.map(function(r){return{q:r[0],o:r.slice(1,5),a:r[5]}});
+var TF={q:"Nhận định về vị trí địa lí của Việt Nam",s:[
+{t:"Nằm trên bán đảo Đông Dương.",a:true},
+{t:"Phía đông giáp Biển Đông.",a:true},
+{t:"Có đường biên giới trên đất liền với Thái Lan.",a:false},
+{t:"Nằm hoàn toàn ở Nam bán cầu.",a:false}]};
+var $=function(i){return document.getElementById(i)};
+var st={mode:1,i:0,score:0,streak:0,wrong:[],lock:false,tf:[],sound:true};
+var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var AC=null;
+function tone(f,t,d,ty,v){if(!st.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type=ty||"sine";o.frequency.setValueAtTime(f,AC.currentTime+t);g.gain.setValueAtTime(0.0001,AC.currentTime+t);g.gain.exponentialRampToValueAtTime(v||0.18,AC.currentTime+t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+t+d);o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+d+0.05)}catch(e){}}
+function sOk(){tone(660,0,.14);tone(880,.1,.22)}
+function sBad(){tone(220,0,.18,"triangle",.2);tone(160,.12,.25,"triangle",.2)}
+function sDone(){tone(523,0,.16);tone(659,.14,.16);tone(784,.28,.16);tone(1047,.42,.3)}
+function burst(){if(RM)return;var c=["#2563EB","#F59E0B","#16A34A","#EC4899","#8B5CF6"];for(var k=0;k<22;k++){var d=document.createElement("span");d.className="dot";d.style.left=(30+Math.random()*40)+"vw";d.style.top="45vh";d.style.background=c[k%5];d.style.setProperty("--dx",(Math.random()*240-120)+"px");d.style.setProperty("--dy",(Math.random()*-260-40)+"px");d.style.setProperty("--r",(Math.random()*540)+"deg");document.body.appendChild(d);setTimeout(function(x){return function(){x.remove()}}(d),950)}}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function setStreak(n){st.streak=n;$("sv").textContent=n;var c=$("streak");c.classList.remove("bump");void c.offsetWidth;if(n>0)c.classList.add("bump")}
+function prog(done,total){$("fill").style.width=(total?done/total*100:0)+"%";$("cnt").textContent=Math.min(done,total)+"/"+total}
+function reset(m){st.mode=m;st.i=0;st.score=0;st.wrong=[];st.lock=false;st.tf=[];setStreak(0);$("t1").setAttribute("aria-selected",m==1);$("t2").setAttribute("aria-selected",m==2);m==1?qMCQ():qTF()}
+function qMCQ(){
+var d=MCQ[st.i],s=$("stage");s.replaceChildren();st.lock=false;prog(st.i,MCQ.length);
+var c=el("div","card");c.appendChild(el("span","lab","Câu "+(st.i+1)+" / "+MCQ.length));c.appendChild(el("h2",null,d.q));
+var ol=el("div","opts"),L=["A","B","C","D"],btn=[];
+d.o.forEach(function(t,k){var b=el("button","opt");b.appendChild(el("b",null,L[k]));b.appendChild(el("span",null,t));b.onclick=function(){pick(k,btn,d,fb,nx)};btn.push(b);ol.appendChild(b)});
+var fb=el("p","fb"),nx=el("button","go",st.i==MCQ.length-1?"Xem kết quả":"Câu tiếp theo");nx.hidden=true;nx.onclick=function(){st.i++;st.i<MCQ.length?qMCQ():result(MCQ.length,st.score,"câu")};
+c.appendChild(ol);c.appendChild(fb);c.appendChild(nx);s.appendChild(c)}
+function pick(k,btn,d,fb,nx){if(st.lock)return;st.lock=true;btn.forEach(function(b){b.disabled=true});
+if(k==d.a){btn[k].classList.add("ok","pop");st.score++;setStreak(st.streak+1);sOk();fb.className="fb ok";fb.textContent=["Chuẩn rồi!","Chính xác!","Tiếp tục nào!"][st.i%3];if(st.streak>=3){burst();fb.textContent="Đúng "+st.streak+" câu liên tiếp, giữ nhịp nhé!"}}
+else{btn[k].classList.add("bad","shake");btn[d.a].classList.add("ok");setStreak(0);sBad();st.wrong.push(d.q+" Đáp án: "+d.o[d.a]);fb.className="fb bad";fb.textContent="Chưa đúng, đáp án đúng đã được tô xanh."}
+prog(st.i+1,MCQ.length);nx.hidden=false}
+function qTF(){
+var s=$("stage");s.replaceChildren();prog(0,4);
+var c=el("div","card");c.appendChild(el("span","lab","Đúng sai"));c.appendChild(el("h2",null,TF.q));
+var done=0,go=el("button","go","Xem kết quả");go.hidden=true;go.onclick=function(){result(4,st.score,"ý")};
+TF.s.forEach(function(it,n){var r=el("div","row");r.appendChild(el("p",null,"abcd"[n]+") "+it.t));var w=el("div","tf"),y=el("button","opt"),z=el("button","opt");y.appendChild(el("span",null,"Đúng"));z.appendChild(el("span",null,"Sai"));
+function ans(v){y.disabled=z.disabled=true;var me=v?y:z,rt=it.a?y:z;if(v==it.a){me.classList.add("ok","pop");st.score++;setStreak(st.streak+1);sOk();if(st.streak>=3)burst()}else{me.classList.add("bad","shake");rt.classList.add("ok");setStreak(0);sBad();st.wrong.push("Ý "+"abcd"[n]+") "+it.t+" Đáp án: "+(it.a?"Đúng":"Sai"))}done++;prog(done,4);if(done==4)go.hidden=false}
+y.onclick=function(){ans(true)};z.onclick=function(){ans(false)};w.appendChild(y);w.appendChild(z);r.appendChild(w);c.appendChild(r)});
+c.appendChild(go);s.appendChild(c)}
+function result(n,sc,u){var s=$("stage");s.replaceChildren();prog(n,n);sDone();if(sc==n)burst();
+var pct=Math.round(sc/n*100),c=el("div","card"),big=el("p","big","0%");c.appendChild(el("span","lab","Kết quả"));c.appendChild(big);
+c.appendChild(el("p","msg","Đúng "+sc+"/"+n+" "+u+". "+(pct==100?"Tuyệt vời, trọn điểm!":pct>=50?"Khá tốt, ôn thêm vài chỗ nữa là chắc.":"Đừng nản, làm lại một lượt sẽ nhớ hơn.")));
+if(RM){big.textContent=pct+"%"}else{var t0=performance.now();(function f(t){var p=Math.min((t-t0)/900,1);big.textContent=Math.round(pct*p)+"%";if(p<1)requestAnimationFrame(f)})(t0)}
+if(st.wrong.length){c.appendChild(el("span","lab","Cần ôn lại"));var ul=el("ul","wr");st.wrong.forEach(function(w){ul.appendChild(el("li",null,w))});c.appendChild(ul)}
+var again=el("button","go","Làm lại");again.onclick=function(){reset(st.mode)};c.appendChild(again);s.appendChild(c)}
+var TFQ=[
+["Du lịch có vai trò ngày càng quan trọng ở Đông Nam Á. Số lượng khách du lịch và doanh thu du lịch ngày càng tăng. Năm 2021, ngành du lịch đóng góp hơn 393 tỉ USD vào GDP của khu vực. Đông Nam Á là một trong những điểm đến phổ biến của khách du lịch quốc tế và thu hút khoảng 10% tổng lượng khách du lịch toàn cầu.",null,["Đông Nam Á phát triển cả du lịch tự nhiên và du lịch văn hóa.","Các quốc gia phát triển du lịch biển của khu vực Đông Nam Á như: Cam-pu-chia, Thái Lan, Việt Nam.","Du lịch Đông Nam Á đóng góp không đáng kể vào GDP ngành dịch vụ của khu vực.","Đông Nam Á có nhiều di sản được UNESCO ghi danh như: Vịnh Hạ Long, quần thể di tích đền Ăng-co… để thu hút khách du lịch."],"dssd"],
+["Cho bảng số liệu: Trị giá xuất khẩu, nhập khẩu hàng hoá và dịch vụ của một số quốc gia năm 2020 (Đơn vị: tỉ USD). Nguồn: WB năm 2022",[["Tiêu chí","Thái Lan","Ma-lai-xi-a","Phi-lip-pin","Mi-an-ma"],["Trị giá xuất khẩu","258,2","207,0","91,1","22,6"],["Trị giá nhập khẩu","233,4","185,3","119,2","20,9"]],["Thái Lan có tổng trị giá xuất nhập khẩu lớn nhất trong các quốc gia kể trên.","Ma-lai-xi-a có tổng trị giá xuất nhập khẩu lớn nhất trong các quốc gia kể trên.","Thái Lan, Phi-lip-pin và Mi-an-ma là nước nhập siêu.","Thái Lan, Ma-lai-xi-a và Mi-an-ma là nước xuất siêu."],"dssd"],
+["Bảng 15.2. Tốc độ tăng trưởng GDP của thế giới và khu vực Tây Nam Á, giai đoạn 2000 – 2020 (Đơn vị: %). Nguồn: WB, 2022. Tốc độ tăng trưởng GDP của thế giới và khu vực Tây Nam Á giai đoạn 2010 - 2020:",[["Vùng lãnh thổ","2010","2015","2019","2020"],["Thế giới","4,5","3,0","2,6","-3,3"],["Khu vực Tây Nam Á","6,0","1,1","1,8","-6,3"]],["Giai đoạn 2019-2020, tốc độ tăng GDP của Tây Nam Á giảm 7,1%.","Năm 2010 tốc độ tăng GDP của Tây Nam Á cao hơn thế giới 1,5%.","Biểu đồ đường là biểu đồ thích hợp nhất thể hiện tốc độ tăng trưởng GDP của Tây Nam Á so với thế giới giai đoạn 2010 – 2020.","Tốc độ tăng trưởng GDP của TNA không ổn định."],"sdsd"],
+["“…Khu vực Tây Nam Á sở hữu trên 50% trữ lượng dầu mỏ và khoảng trên 40% trữ lượng khí tự nhiên trên thế giới (năm 2020), tập trung ở các quốc gia quanh vịnh Péc-Xích. Ngoài ra Tây Nam Á còn có những tài nguyên khoáng sản khác như than đá, sắt, crôm, đồng, phốt phát…” (Trích SGK Kết nối tri thức, trang 69, NXB Giáo dục Việt Nam)",null,["Dầu mỏ là một trong những nguyên nhân chính dẫn đến mâu thuẫn, tranh chấp trong khu vực.","Trữ lượng dầu mỏ của Tây Nam Á phân bố đồng đều ở các quốc gia trong khu vực.","Kinh tế của nhiều quốc gia trong khu vực không phụ thuộc vào việc khai thác, chế biến, xuất khẩu dầu mỏ.","Tây Nam Á là điểm nóng của thế giới do chiếm 50% trữ lượng dầu mỏ trên thế giới."],"dsss"],
+["Bảng 14. Số lượt khách du lịch quốc tế đến và doanh thu du lịch khu vực Đông Nam Á, giai đoạn 2005 – 2019. Nguồn: UNWTO",[["Năm","2005","2010","2015","2019"],["Số lượt khách (triệu lượt người)","49,3","70,4","104,2","138,5"],["Doanh thu (tỉ USD)","33,8","68,5","108,5","147,6"]],["Số lượng khách du lịch quốc tế đến khu vực ĐNA ngày càng tăng.","Biểu đồ cột là biểu đồ thích hợp nhất thể hiện số lượt khách du lịch quốc tế đến và doanh thu du lịch khu vực ĐNA giai đoạn 2015-2019.","Ngành du lịch đã và đang được đầu tư hiện đại hơn, đáp ứng tốt nhu cầu nghỉ dưỡng của khách hàng, đặc biệt là khách nước ngoài.","Doanh thu du lịch năm 2015-2019 tăng 38,5 tỉ USD."],"dsds"],
+["Hiện nay, số dân ở Đông Nam Á vẫn tiếp tục tăng nhanh. Đến năm 2021, dân số thế giới đạt 620 triệu người, tỉ lệ gia tăng dân số là 1,5 %. Có nhiều nhân tố tác động đến sự gia tăng dân số ở Đông Nam Á, trong đó có sự khác biệt về trình độ phát triển kinh tế – xã hội giữa các quốc gia.",null,["Gia tăng cơ học là nguyên nhân chính làm dân số Đông Nam Á tăng nhanh.","Các nước Đông Nam Á hiện nay có tỉ lệ gia tăng dân số cao nhất thế giới.","Những nước đang phát triển có tỉ lệ sinh cao hơn các nước đã phát triển.","Điều kiện tự nhiên, môi trường sống, phong tục tập quán, y tế, giáo dục, đều có tác động đến sự gia tăng dân số mỗi quốc gia."],"ssdd"],
+["“…Tây Nam Á là nơi khởi nguồn của nhiều tôn giáo chính đó là Do Thái giáo, Kito giáo và Hồi giáo. Hồi giáo là tôn giáo phổ biến trên toàn khu vực. Tây Nam Á là nơi xuất hiện nên nhiều nền văn minh cổ đại, cũng là nơi có nhiều di sản vật thể và phi vật thể nổi tiếng thế giới được UNESCO công nhận như: thành cổ Pê-tra (Gioóc-đa-ni), Thành cổ Shi-bam (Y-ê-men), thành phố di sản Sa-ma-ra (I-rắc). Khu vực có nhiều lễ hội, phong tục tập quán đặc sắc, đây là điều kiện thuận lợi để phát triển du lịch.” (Trích SGK Kết nối tri thức, trang 72)",null,["Phần lớn dân cư Tây Nam Á theo đạo Do Thái.","Vườn treo Babylon là một trong Bảy kỳ quan thế giới cổ đại.","Khu vực Tây Nam Á có nhiều quốc gia có nền văn minh cổ đại.","Tây Nam Á là điểm nóng của thế giới, nguyên nhân chính là do chiếm 50% trữ lượng dầu mỏ trên thế giới."],"sdds"],
+["Quy mô và tỉ lệ đóng góp của giá trị sản xuất công nghiệp Cộng hoà Liên bang Đức giai đoạn 2000 – 2021 (Nguồn: Ngân hàng Thế giới, 2022). Dựa vào bảng số liệu và kiến thức đã học, hãy xác định các nhận định sau là Đúng hay Sai:",[["Chỉ số","2000","2005","2010","2015","2021"],["Giá trị sản xuất công nghiệp (tỉ USD)","539,8","750,2","912,8","910,2","1 123,8"],["Tỉ lệ đóng góp trong công nghiệp của EU (%)","29,3","26,0","27,3","29,5","28,6"]],["Giá trị sản xuất công nghiệp của Cộng hoà Liên bang Đức tăng liên tục trong giai đoạn 2000 – 2021.","Cộng hoà Liên bang Đức luôn giữ vai trò là đầu tàu công nghiệp của EU khi đóng góp trên 1/4 tổng giá trị sản xuất công nghiệp toàn khối.","Động lực tăng trưởng quan trọng nhất của công nghiệp Đức là ngành chế tạo máy với phần lớn sản phẩm phục vụ cho xuất khẩu.","Năm 2021, tổng giá trị sản xuất công nghiệp của toàn Liên minh châu Âu (EU) ước đạt khoảng 3 929,4 tỉ USD."],"sddd"],
+["Đông Nam Á bao gồm hai bộ phận là Đông Nam Á lục địa và Đông Nam Á hải đảo, nằm ở nơi giao thoa của các luồng sinh vật, các vành đai sinh khoáng và nằm trên tuyến đường biển quốc tế huyết mạch nối liền Ấn Độ Dương với Thái Bình Dương.",null,["Vị trí cầu nối giữa lục địa Á – Âu và lục địa Ô-xtrây-li-a giúp Đông Nam Á có tính đa dạng sinh học cao nhưng lại làm nghèo nàn tài nguyên khoáng sản.","Eo biển Ma-lắc-ca có vai trò đặc biệt quan trọng trong việc trung chuyển hàng hoá giữa châu Âu, châu Phi, Nam Á, Tây Nam Á với khu vực Đông Á.","Do nằm kề sát vành đai lửa Thái Bình Dương nên Đông Nam Á hải đảo có nhiều núi lửa hoạt động, gây thiên tai nhưng tro bụi núi lửa lâu ngày lại tạo nên lớp đất màu mỡ thuận lợi cho trồng cây công nghiệp.","Địa hình Đông Nam Á lục địa bị chia cắt mạnh bởi các dãy núi hướng tây bắc – đông nam hoặc bắc – nam gây khó khăn cho giao lưu kinh tế giữa các quốc gia theo chiều đông – tây."],"sddd"],
+["Quy mô, cơ cấu và tỉ lệ tăng tự nhiên của dân số khu vực Đông Nam Á giai đoạn 2000 – 2020 (Nguồn: Liên hợp quốc, 2022)",[["Chỉ tiêu","2000","2010","2020"],["Quy mô dân số (triệu người)","525,0","596,8","668,4"],["Dưới 15 tuổi (%)","31,8","28,0","25,2"],["Từ 15 đến 64 tuổi (%)","63,3","66,0","67,7"],["Từ 65 tuổi trở lên (%)","4,9","6,0","7,1"],["Tỉ lệ tăng tự nhiên (%)","1,6","1,3","1,1"]],["Tỉ lệ tăng tự nhiên của dân số giảm dần qua các năm là nguyên nhân làm cho quy mô dân số khu vực Đông Nam Á giảm xuống.","Cơ cấu dân số theo tuổi của Đông Nam Á đang chuyển dịch theo hướng già hoá nhưng vẫn đang có lợi thế về nguồn lao động dồi dào.","Do tỉ lệ dân thành thị ở Đông Nam Á đã ở mức rất cao (trên 80%) nên các đô thị lớn không còn gặp áp lực về nhà ở và cơ sở hạ tầng.","Sự tương đồng về phong tục, tập quán và tình hình chính trị – xã hội tương đối ổn định là nền tảng quan trọng để các nước Đông Nam Á hợp tác cùng phát triển."],"sdds"],
+["Đông Nam Á là một trong những khu vực có nền kinh tế phát triển năng động bậc nhất thế giới. Cơ cấu kinh tế của hầu hết các quốc gia đang chuyển dịch theo hướng công nghiệp hoá, hiện đại hoá.",null,["Tỉ trọng ngành nông nghiệp, lâm nghiệp và thuỷ sản trong cơ cấu GDP của các nước Đông Nam Á ngày càng giảm nên vai trò của ngành này đối với an ninh lương thực và xuất khẩu không còn quan trọng.","Nhờ khí hậu nhiệt đới ẩm gió mùa và xích đạo, Đông Nam Á phát triển mạnh các cây công nghiệp có giá trị xuất khẩu hàng đầu thế giới như cao su, cọ dầu, cà phê, hồ tiêu.","Ngành công nghiệp điện tử – tin học đang trở thành ngành mũi nhọn của nhiều nước trong khu vực chủ yếu nhờ khai thác nguồn tài nguyên khoáng sản kim loại phong phú tại chỗ.","Việc một số nước Đông Nam Á đẩy mạnh nuôi trồng thuỷ sản theo hướng bền vững vừa giúp đáp ứng nhu cầu thị trường ngày càng tăng, vừa góp phần bảo vệ nguồn lợi thuỷ sản tự nhiên đang bị suy giảm."],"dsds"],
+["Trị giá xuất, nhập khẩu hàng hoá và dịch vụ của khu vực Đông Nam Á giai đoạn 2010 – 2020 (Đơn vị: tỉ USD). Nguồn: Ngân hàng Thế giới, 2022",[["Trị giá","2010","2015","2020"],["Xuất khẩu","1 244,9","1 506,0","1 676,3"],["Nhập khẩu","1 119,4","1 381,5","1 526,6"]],["Trong giai đoạn 2010 – 2020, khu vực Đông Nam Á luôn ở trạng thái nhập siêu do nhu cầu nhập khẩu máy móc và thiết bị lớn.","Cán cân xuất nhập khẩu của khu vực Đông Nam Á năm 2020 đạt giá trị dương cao hơn so với năm 2010.","Tốc độ tăng trưởng trị giá nhập khẩu của khu vực Đông Nam Á giai đoạn 2010 – 2020 nhanh hơn tốc độ tăng trưởng trị giá xuất khẩu.","Các đối tác thương mại lớn nhất của khu vực Đông Nam Á là Trung Quốc, Hoa Kỳ và Hàn Quốc, trong đó thương mại nội khối chiếm khoảng 1/4 tổng trị giá xuất nhập khẩu toàn khu vực."],"sddd"],
+["Hiệp hội các quốc gia Đông Nam Á (ASEAN) và Liên minh châu Âu (EU) đều là những tổ chức liên kết khu vực tiêu biểu trên thế giới, tuy nhiên giữa hai tổ chức này có sự khác biệt rõ rệt về mục tiêu và cơ chế hoạt động.",null,["Cả EU và ASEAN đều hướng tới mục tiêu nhất thể hoá hoàn toàn về kinh tế, chính trị và sử dụng một đồng tiền chung thống nhất trong toàn khu vực.","Nguyên tắc chủ đạo và phương thức hoạt động của ASEAN là không can thiệp vào công việc nội bộ, tham vấn và ra quyết định bằng đồng thuận.","Sự chênh lệch lớn về trình độ phát triển kinh tế giữa các quốc gia thành viên là một trong những thách thức lớn khiến mức độ liên kết kinh tế trong ASEAN chưa cao.","Việt Nam thể hiện vai trò tích cực trong ASEAN thông qua việc thúc đẩy kết nạp các thành viên mới (Lào, Mi-an-ma, Cam-pu-chia) và thúc đẩy kí kết các văn kiện quan trọng như Hiến chương ASEAN, DOC, RCEP."],"sddd"],
+["Tây Nam Á nằm ở ngã ba của ba châu lục Á, Âu và Phi; tiếp giáp với nhiều biển và vịnh biển quan trọng. Tuy nhiên, phần lớn lãnh thổ khu vực có khí hậu khô nóng và mạng lưới sông ngòi thưa thớt.",null,["Kênh đào Xuy-ê nối liền Địa Trung Hải với Ấn Độ Dương giúp rút ngắn đáng kể quãng đường vận tải biển giữa các khu vực ven Đại Tây Dương và Ấn Độ Dương.","Tài nguyên dầu mỏ và khí tự nhiên tập trung chủ yếu ở vùng vịnh Péc-xích vừa là động lực phát triển kinh tế, vừa là nguyên nhân sâu xa dẫn đến nhiều mâu thuẫn, tranh chấp kéo dài trong khu vực.","Do sông ngòi thưa thớt nên các quốc gia Tây Nam Á sử dụng nguồn nước ngầm rất dồi dào, nằm ngay gần mặt đất và dễ dàng khai thác.","Quá trình khử muối từ nước biển để lấy nước ngọt ở một số quốc gia Tây Nam Á tuy giải quyết được tình trạng thiếu nước nhưng lại có nguy cơ làm tăng độ mặn ở vịnh Péc-xích và ảnh hưởng xấu đến môi trường biển."],"ddsd"],
+["Năm 2020, khu vực Tây Nam Á có số dân là 402,5 triệu người, tỉ lệ tăng tự nhiên là 1,6%, tỉ lệ dân thành thị đạt 72% và tỉ lệ nam chiếm 52%, nữ chiếm 48% tổng số dân.",null,["Tỉ lệ nam cao hơn nữ rõ rệt ở nhiều quốc gia vùng Vịnh (như Ca-ta, Các Tiểu vương quốc A-rập Thống nhất, A-rập Xê-út) có nguyên nhân quan trọng từ việc thu hút một lượng lớn lao động nam nhập cư từ Nam Á và Đông Nam Á.","Mật độ dân số trung bình của Tây Nam Á thấp và phân bố rất không đều, tập trung đông nhất ở vùng phía bắc, các đồng bằng, ven biển và vùng khai thác dầu mỏ.","Tỉ lệ dân thành thị cao hơn mức trung bình thế giới chứng tỏ tất cả các quốc gia ở Tây Nam Á đều có trình độ công nghiệp hoá và mức sống đồng đều nhau.","Là nơi khởi nguồn của Do Thái giáo, Ki-tô giáo và Hồi giáo cùng nhiều nền văn minh cổ đại giúp Tây Nam Á có tiềm năng du lịch lớn, song xung đột sắc tộc, tôn giáo lại tác động tiêu cực đến sự phát triển kinh tế – xã hội."],"ddds"],
+["Tốc độ tăng trưởng GDP của khu vực Tây Nam Á và thế giới giai đoạn 2010 – 2020 (Đơn vị: %). Nguồn: Ngân hàng Thế giới, 2022",[["Khu vực","2010","2015","2019","2020"],["Tây Nam Á","6,0","1,1","1,8","-6,3"],["Thế giới","4,5","3,0","2,6","-3,3"]],["Tốc độ tăng trưởng GDP của khu vực Tây Nam Á giai đoạn 2010 – 2020 có nhiều biến động và thiếu ổn định hơn so với mức trung bình thế giới.","Nguyên nhân chủ yếu khiến tăng trưởng kinh tế Tây Nam Á biến động mạnh là do sự phụ thuộc lớn vào giá dầu thế giới, tình hình bất ổn xã hội và tác động của dịch bệnh.","Nhờ áp dụng mạnh mẽ khoa học – công nghệ như hệ thống tưới nhỏ giọt, nhà lưới và sự hợp tác chặt chẽ của “4 nhà”, I-xra-en đã vượt qua bất lợi về khí hậu khô hạn để xây dựng nền nông nghiệp hiện đại bậc nhất thế giới.","Để duy trì tăng trưởng bền vững và giảm dần sự lệ thuộc vào dầu khí, nhiều quốc gia Tây Nam Á đang đầu tư mạnh vào năng lượng tái tạo (nhất là năng lượng mặt trời) và phát triển nền kinh tế tri thức."],"ddsd"],
+["Trữ lượng và tình hình sản xuất dầu mỏ, khí tự nhiên của khu vực Tây Nam Á năm 2020 (Nguồn: Tập đoàn dầu khí BP, 2022)",[["Loại tài nguyên","Tổng trữ lượng","Sản lượng khai thác","Sản lượng xuất khẩu"],["Dầu mỏ","113,2 tỉ tấn","1 297,3 triệu tấn","874,9 triệu tấn"],["Khí tự nhiên","75,8 nghìn tỉ m³","686,6 tỉ m³","134,6 tỉ m³"]],["Năm 2020, tỉ lệ xuất khẩu so với sản lượng khai thác của dầu mỏ (khoảng 67,4%) cao hơn rất nhiều so với khí tự nhiên (khoảng 19,6%).","Phần lớn sản lượng khí tự nhiên khai thác được ở Tây Nam Á năm 2020 được dùng để phục vụ xuất khẩu sang các khu vực khác.","Tổ chức các nước xuất khẩu dầu mỏ (OPEC) được thành lập nhằm giúp các nước thành viên kiểm soát giá dầu thế giới thông qua việc điều chỉnh giá dầu và hạn ngạch sản xuất.","Việc vận chuyển dầu mỏ qua các tuyến đường thuỷ hẹp và nông như Biển Đỏ, kênh Xuy-ê, vịnh Péc-xích và eo biển Hoóc-mút tiềm ẩn nguy cơ cao xảy ra sự cố tràn dầu gây ô nhiễm môi trường biển."],"dsdd"]];
+function qTF(){
+var s=$("stage");s.replaceChildren();var q=TFQ[st.i],N=TFQ.length;prog(st.i,N);
+var c=el("div","card");c.appendChild(el("span","lab","Đúng sai, câu "+(st.i+1)+" / "+N));c.appendChild(el("p","tfi",q[0]));
+if(q[1]){var w=el("div","tw"),t=document.createElement("table");q[1].forEach(function(r,ri){var tr=document.createElement("tr");r.forEach(function(x){var cl=document.createElement(ri?"td":"th");cl.textContent=x;tr.appendChild(cl)});t.appendChild(tr)});w.appendChild(t);c.appendChild(w)}
+var done=0,go=el("button","go",st.i==N-1?"Xem kết quả":"Câu tiếp theo");go.hidden=true;
+go.onclick=function(){st.i++;st.i<N?qTF():result(N*4,st.score,"ý")};
+q[2].forEach(function(tx,n){var key=q[3].charAt(n)=="d",r=el("div","row");r.appendChild(el("p",null,"abcd".charAt(n)+") "+tx));var wr=el("div","tf"),y=el("button","opt"),z=el("button","opt");y.appendChild(el("span",null,"Đúng"));z.appendChild(el("span",null,"Sai"));
+function ans(v){y.disabled=z.disabled=true;var me=v?y:z,rt=key?y:z;if(v==key){me.classList.add("ok","pop");st.score++;setStreak(st.streak+1);sOk();if(st.streak>=3)burst()}else{me.classList.add("bad","shake");rt.classList.add("ok");setStreak(0);sBad();st.wrong.push("Câu "+(st.i+1)+", ý "+"abcd".charAt(n)+") "+tx+" Đáp án: "+(key?"Đúng":"Sai"))}done++;if(done==4){prog(st.i+1,N);go.hidden=false}}
+y.onclick=function(){ans(true)};z.onclick=function(){ans(false)};wr.appendChild(y);wr.appendChild(z);r.appendChild(wr);c.appendChild(r)});
+c.appendChild(go);s.appendChild(c)}
+$("t1").onclick=function(){reset(1)};$("t2").onclick=function(){reset(2)};
+$("snd").onclick=function(){st.sound=!st.sound;this.setAttribute("aria-pressed",st.sound);this.setAttribute("aria-label",st.sound?"Tắt âm thanh":"Bật âm thanh");$("sic").style.opacity=st.sound?1:.4;if(st.sound)sOk()};
+reset(1);
+</script>
+</body>
+</html>
